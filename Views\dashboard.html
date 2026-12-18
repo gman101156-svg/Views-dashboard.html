@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Dashboard</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <main class="login-container">
+    <div class="login-card">
+      <div class="logo">S</div>
+
+      <h1>You're signed in!</h1>
+      <p>Your Microsoft authentication was successful.</p>
+
+      <div id="account">
+        Loading account information...
+      </div>
+
+      <form action="/auth/signout" method="POST">
+        <button class="logout-button" type="submit">
+          Sign out
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    fetch("/api/me")
+      .then(response => {
+        if (!response.ok) throw new Error("Not signed in");
+        return response.json();
+      })
+      .then(data => {
+        const account = document.getElementById("account");
+        account.textContent = "Welcome, " + data.user.name;
+      })
+      .catch(() => {
+        window.location.href = "/";
+      });
+  </script>
+</body>
+</html>
